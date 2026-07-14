@@ -1,0 +1,31 @@
+def dfs_n_queens(n):
+    if n < 1:
+        return []
+
+    solutions = []
+
+    def q_check(board, row, col):
+        for i in range(row):
+            if board[i] == col or abs(board[i] - col) == abs(i - row):
+                return False
+            
+        return True
+
+    def add_q(row, current_board):
+        #End if number of rows equals the number of queens present
+        if row == n:
+            solutions.append(list(current_board))
+            return
+
+        #Place queen in each column and check if it's safe
+        for col in range(n):
+            if q_check(current_board, row, col):
+                current_board.append(col)
+                add_q(row + 1, current_board)
+                current_board.pop()
+
+    
+    #Call function on a currently empty board
+    add_q(0, [])
+
+    return solutions
